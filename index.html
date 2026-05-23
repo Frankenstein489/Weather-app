@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- =====================================================
+    MAIN APP WRAPPER
+  ====================================================== -->
+  <div class="app" id="app">
+
+    <!-- Background animated blobs (decorative) -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- =====================================================
+      HEADER - App title
+    ====================================================== -->
+    <header class="header">
+      <div class="header-icon">🌤</div>
+      <h1 class="header-title">Skycast</h1>
+      <p class="header-sub">Real-time weather anywhere</p>
+    </header>
+
+    <!-- =====================================================
+      SEARCH BAR - User types a city name here
+    ====================================================== -->
+    <div class="search-container">
+      <div class="search-box">
+        <!-- Search icon -->
+        <span class="search-icon">🔍</span>
+
+        <!-- Text input for city name -->
+        <input
+          type="text"
+          id="cityInput"
+          class="search-input"
+          placeholder="Search city... e.g. London, Tokyo, Kathmandu"
+          autocomplete="off"
+        />
+
+        <!-- Search button -->
+        <button id="searchBtn" class="search-btn">Search</button>
+      </div>
+
+      <!-- Error message shown if city not found -->
+      <div id="errorMsg" class="error-msg hidden">
+        ⚠️ City not found. Please check the spelling and try again.
+      </div>
+    </div>
+
+    <!-- =====================================================
+      LOADING SPINNER - Shown while fetching data
+    ====================================================== -->
+    <div id="loadingSpinner" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <!-- =====================================================
+      WEATHER RESULTS - Hidden until data is loaded
+    ====================================================== -->
+    <div id="weatherResults" class="weather-results hidden">
+
+      <!-- ── Current Weather Card ── -->
+      <div class="current-weather card">
+
+        <!-- City name and country -->
+        <div class="city-info">
+          <h2 id="cityName" class="city-name">--</h2>
+          <span id="countryFlag" class="country-flag"></span>
+        </div>
+        <p id="countryName" class="country-name">--</p>
+        <p id="currentDate" class="current-date">--</p>
+
+        <!-- Big temperature display -->
+        <div class="temp-display">
+          <span id="weatherIcon" class="weather-icon-big">🌤</span>
+          <span id="temperature" class="temperature">--°C</span>
+        </div>
+
+        <!-- Weather description like "Partly Cloudy" -->
+        <p id="weatherDesc" class="weather-desc">--</p>
+
+        <!-- Feels like temperature -->
+        <p id="feelsLike" class="feels-like">Feels like --°C</p>
+
+        <!-- ── 3 stat boxes: Humidity, Wind, Visibility ── -->
+        <div class="stats-row">
+
+          <div class="stat-box">
+            <span class="stat-icon">💧</span>
+            <span id="humidity" class="stat-value">--%</span>
+            <span class="stat-label">Humidity</span>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-icon">💨</span>
+            <span id="windSpeed" class="stat-value">-- km/h</span>
+            <span class="stat-label">Wind Speed</span>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-icon">👁</span>
+            <span id="visibility" class="stat-value">-- km</span>
+            <span class="stat-label">Visibility</span>
+          </div>
+
+        </div>
+
+        <!-- ── 2 more stats: Sunrise and Sunset ── -->
+        <div class="sun-row">
+          <div class="sun-box">
+            <span>🌅 Sunrise</span>
+            <strong id="sunrise">--</strong>
+          </div>
+          <div class="sun-divider"></div>
+          <div class="sun-box">
+            <span>🌇 Sunset</span>
+            <strong id="sunset">--</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── 5-Day Forecast Section ── -->
+      <div class="forecast-section">
+        <h3 class="forecast-title">5-Day Forecast</h3>
+
+        <!-- Forecast cards are inserted here by JavaScript -->
+        <div id="forecastCards" class="forecast-grid"></div>
+      </div>
+
+    </div>
+
+    <!-- =====================================================
+      WELCOME MESSAGE - Shown before any search is done
+    ====================================================== -->
+    <div id="welcomeMsg" class="welcome-msg">
+      <div class="welcome-icon">🌍</div>
+      <h3>Search for a city to get started</h3>
+      <p>Get real-time temperature, humidity, wind speed and a 5-day forecast</p>
+
+      <!-- Quick search buttons for popular cities -->
+      <div class="quick-cities">
+        <span class="quick-label">Try:</span>
+        <button class="quick-btn" data-city="London">London</button>
+        <button class="quick-btn" data-city="Tokyo">Tokyo</button>
+        <button class="quick-btn" data-city="New York">New York</button>
+        <button class="quick-btn" data-city="Kathmandu">Kathmandu</button>
+        <button class="quick-btn" data-city="Sydney">Sydney</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Link our JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>

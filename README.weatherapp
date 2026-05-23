@@ -1,0 +1,163 @@
+# 🌤 Skycast — Weather App
+
+A clean, real-time weather app built with **Vanilla JavaScript**, **HTML**, and **CSS**.  
+Uses the OpenWeatherMap API to show current weather and a 5-day forecast for any city.
+
+---
+
+## 🖼 Preview
+
+> Search any city → see temperature, humidity, wind speed, sunrise/sunset + 5-day forecast
+
+---
+
+## ✨ Features
+
+- 🔍 Search any city in the world
+- 🌡 Current temperature + feels like
+- 💧 Humidity, 💨 Wind speed, 👁 Visibility
+- 🌅 Sunrise and sunset times
+- 📅 5-day forecast with daily high/low
+- 🎨 Background color changes based on weather
+- ⚡ Quick search buttons (London, Tokyo, New York...)
+- 📱 Fully responsive — works on mobile
+- ❌ Error handling for invalid city names
+
+---
+
+## 🛠 Tech Stack
+
+| Technology | What it's used for |
+|------------|-------------------|
+| HTML5      | Page structure     |
+| CSS3       | Styling + animations |
+| JavaScript | Logic + API calls  |
+| Fetch API  | HTTP requests      |
+| Async/Await | Handle async code cleanly |
+| OpenWeatherMap API | Weather data |
+
+---
+
+## 🚀 How to Run Locally
+
+### Step 1 — Get a free API key
+1. Go to [https://openweathermap.org/](https://openweathermap.org/)
+2. Click **Sign Up** (it's free)
+3. Go to your account → **API Keys** tab
+4. Copy your key
+
+### Step 2 — Add your API key
+Open `app.js` and replace line 1:
+```js
+const API_KEY = 'YOUR_API_KEY_HERE'
+```
+with your actual key:
+```js
+const API_KEY = 'abc123youractualkey'
+```
+
+### Step 3 — Open the app
+Just open `index.html` in your browser — no server needed!
+if there is error we just have to wait 1-2 hour to activate the key.
+Try the demo without the key.
+Just read the app.js from 1-12 after the key is activate 
+
+```bash
+# Clone the repo
+git clone https://github.com/YOUR_USERNAME/weather-app.git
+
+# Go into the folder
+cd weather-app
+
+# Open in browser (Mac)
+open index.html
+
+# Open in browser (Windows)
+start index.html
+```
+
+---
+
+## 📁 File Structure
+
+```
+weather-app/
+│
+├── index.html     → Page structure and layout
+├── style.css      → All styling and animations
+├── app.js         → All JavaScript logic + API calls
+└── README.md      → This file
+```
+
+---
+
+## 🔑 API Used
+
+**OpenWeatherMap** — Free tier (1000 calls/day)
+
+| Endpoint | What it returns |
+|----------|----------------|
+| `/weather` | Current weather for a city |
+| `/forecast` | 3-hourly forecast for 5 days |
+
+**API URL format:**
+```
+https://api.openweathermap.org/data/2.5/weather?q=London&appid=YOUR_KEY&units=metric
+```
+
+---
+
+## 💡 JavaScript Concepts Used
+
+This project is great for learning:
+
+- **`async / await`** — wait for API responses cleanly
+- **`fetch()`** — send HTTP requests to an API
+- **`.json()`** — convert API response to a JavaScript object
+- **`try / catch`** — handle errors gracefully
+- **DOM manipulation** — update HTML with JavaScript
+- **Template literals** — build HTML strings with variables
+- **Event listeners** — respond to clicks and keypresses
+- **Array methods** — `.filter()`, `.slice()`, `.forEach()`, `.map()`
+
+---
+
+## 📖 How the Code Works (Simple Explanation)
+
+```
+User types city → clicks Search
+        ↓
+handleSearch() checks input is not empty
+        ↓
+getWeather(city) is called
+        ↓
+fetch() sends request to OpenWeatherMap API  ← async/await here
+        ↓
+API returns JSON data (temperature, humidity, etc.)
+        ↓
+displayCurrentWeather() puts data into HTML elements
+displayForecast() creates 5 forecast cards
+        ↓
+Results are shown on the page ✅
+```
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! Some ideas to extend this project:
+- Add a toggle between °C and °F
+- Save recent searches to localStorage
+- Add an hourly forecast chart
+- Use geolocation to auto-detect the user's city
+- Add dark/light mode toggle
+
+---
+
+## 📄 License
+
+MIT License — free to use for anything.
+
+---
+
+Built with ❤️ using Vanilla JavaScript
