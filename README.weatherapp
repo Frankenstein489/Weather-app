@@ -5,24 +5,6 @@ Uses the OpenWeatherMap API to show current weather and a 5-day forecast for any
 
 ---
 
-## 🖼 Preview
-
-> Search any city → see temperature, humidity, wind speed, sunrise/sunset + 5-day forecast
-
----
-
-## ✨ Features
-
-- 🔍 Search any city in the world
-- 🌡 Current temperature + feels like
-- 💧 Humidity, 💨 Wind speed, 👁 Visibility
-- 🌅 Sunrise and sunset times
-- 📅 5-day forecast with daily high/low
-- 🎨 Background color changes based on weather
-- ⚡ Quick search buttons (London, Tokyo, New York...)
-- 📱 Fully responsive — works on mobile
-- ❌ Error handling for invalid city names
-
 ---
 
 ## 🛠 Tech Stack
@@ -90,67 +72,6 @@ weather-app/
 ```
 
 ---
-
-## 🔑 API Used
-
-**OpenWeatherMap** — Free tier (1000 calls/day)
-
-| Endpoint | What it returns |
-|----------|----------------|
-| `/weather` | Current weather for a city |
-| `/forecast` | 3-hourly forecast for 5 days |
-
-**API URL format:**
-```
-https://api.openweathermap.org/data/2.5/weather?q=London&appid=YOUR_KEY&units=metric
-```
-
----
-
-## 💡 JavaScript Concepts Used
-
-This project is great for learning:
-
-- **`async / await`** — wait for API responses cleanly
-- **`fetch()`** — send HTTP requests to an API
-- **`.json()`** — convert API response to a JavaScript object
-- **`try / catch`** — handle errors gracefully
-- **DOM manipulation** — update HTML with JavaScript
-- **Template literals** — build HTML strings with variables
-- **Event listeners** — respond to clicks and keypresses
-- **Array methods** — `.filter()`, `.slice()`, `.forEach()`, `.map()`
-
----
-
-## 📖 How the Code Works (Simple Explanation)
-
-```
-User types city → clicks Search
-        ↓
-handleSearch() checks input is not empty
-        ↓
-getWeather(city) is called
-        ↓
-fetch() sends request to OpenWeatherMap API  ← async/await here
-        ↓
-API returns JSON data (temperature, humidity, etc.)
-        ↓
-displayCurrentWeather() puts data into HTML elements
-displayForecast() creates 5 forecast cards
-        ↓
-Results are shown on the page ✅
-```
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome! Some ideas to extend this project:
-- Add a toggle between °C and °F
-- Save recent searches to localStorage
-- Add an hourly forecast chart
-- Use geolocation to auto-detect the user's city
-- Add dark/light mode toggle
 
 ---
 
